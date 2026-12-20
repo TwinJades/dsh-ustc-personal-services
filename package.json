@@ -1,0 +1,51 @@
+{
+  "name": "dsh-ustc-personal-services",
+  "version": "0.1.0",
+  "description": "个人门户只读导入插件：手动粘贴消息/待办/申请，仅内存、默认关闭，本人单独授权后 AI 才可只读查询（科大校园工作台扩展，可优雅降级）",
+  "author": "TwinJades",
+  "homepage": "https://github.com/TwinJades/dsh-ustc-personal-services#readme",
+  "bugs": {
+    "url": "https://github.com/TwinJades/dsh-ustc-personal-services/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TwinJades/dsh-ustc-personal-services.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0",
+    "dsh": ">=0.2.2-rc.2 <0.3.0 || >=0.3.0-rc.1 <0.4.0"
+  },
+  "exports": {
+    ".": "./src/host.mjs",
+    "./mcp-host": "./src/mcp-host.mjs",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "src/*.mjs",
+    "lib/client.js"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

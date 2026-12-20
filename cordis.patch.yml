@@ -1,0 +1,5 @@
+- insert:
+    - id: dsh-ustc-personal-services
+      name: dsh-ustc-personal-services
+    - id: dsh-ustc-personal-services-mcp
+      name: dsh-ustc-personal-services/mcp-host
